@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afzal 💖 Valentine</title>
+<style>
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h1 { color: white; margin-bottom: 10px; }
+h2 { color: white; margin-bottom: 30px; font-weight: normal; }
+.buttons { position: relative; margin-bottom: 30px; }
+button {
+    padding: 12px 26px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+}
+#yesBtn { background: #ff2e63; color: white; margin-right: 20px; }
+#noBtn { background: #444; color: white; position: absolute; }
+#message {
+    display: none;
+    font-size: 26px;
+    color: white;
+    margin-top: 20px;
+}
+.heart {
+    position: absolute;
+    font-size: 24px;
+    animation: floatUp 6s linear forwards;
+}
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-800px) scale(1.8); }
+}
+#shareBtn {
+    display: none;
+    margin-top: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 18px;
+    padding: 12px 22px;
+    border-radius: 30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine? 💘</h1>
+<h2>— Afzal 💖</h2>
+
+<div class="buttons">
+    <button id="yesBtn" onclick="sayYes()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 😜</button>
+</div>
+
+<div id="message">Yayyy!! 💖🥰<br>Happy Valentine’s, from Afzal 💘</div>
+<button id="shareBtn" onclick="shareWhatsApp()">Share on WhatsApp 💬</button>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+function moveNo() {
+    const b = document.getElementById("noBtn");
+    b.style.left = Math.random() * (window.innerWidth - 120) + "px";
+    b.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+    document.getElementById("shareBtn").style.display = "inline-block";
+    music.play();
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = ["💖","💕","💘","❤️","😍"][Math.floor(Math.random()*5)];
+        h.style.left = Math.random() * window.innerWidth + "px";
+        h.style.bottom = "-20px";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }, 300);
+}
+function shareWhatsApp() {
+    const url = window.location.href;
+    const text = encodeURIComponent("💖 Will you be my Valentine? 💘\nFrom Afzal 😍\n" + url);
+    window.open("https://wa.me/?text=" + text, "_blank");
+}
+</script>
+
+</body>
+</html>
